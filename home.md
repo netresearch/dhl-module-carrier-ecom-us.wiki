@@ -1,13 +1,91 @@
+<span class="toc-anchor anchor-level-1" id="dhl-ecommerce-solutions-americas-for-magento-2"></span>
 # DHL eCommerce Solutions Americas for Magento 2
 
 DHL eCommerce Solutions USA provides US domestic and international parcel delivery for business to consumer (B2C) customers. We support your processes with mature e-commerce shipping and help you to enable your online business.
 
-[[_TOC_]]
+<div class="toc">
+<ul>
+<li>
+<a href="#installation">Installation</a>
+</li>
+<li>
+<a href="#operating-requirements">Operating Requirements</a>
+</li>
+<li>
+<a href="#scenarios">Scenarios</a>
+<ul>
+<li>
+<a href="#how-to-check-out-with-dhl-ecommerce">How to Check out with DHL eCommerce</a>
+<ul>
+<li>
+<a href="#store-configuration">Store Configuration</a>
+</li>
+<li>
+<a href="#rates-configuration">Rates Configuration</a>
+</li>
+<li>
+<a href="#module-configuration">Module Configuration</a>
+</ul>
+</li>
+<li>
+<a href="#how-to-create-a-domestic-shipping-label">How to Create a Domestic Shipping Label</a>
+</li>
+<li>
+<a href="#how-to-create-an-international-shipping-label">How to Create an International Shipping Label</a>
+</li>
+<li>
+<a href="#how-to-access-shipping-labels">How to Access Shipping Labels</a>
+</li>
+<li>
+<a href="#how-to-manifest-packages">How to Manifest Packages</a>
+</li>
+<li>
+<a href="#how-to-track-a-shipment">How to Track a Shipment</a>
+</li>
+<li>
+<a href="#how-to-batch-process-shipments">How to Batch Process Shipments</a>
+</li>
+<li>
+<a href="#how-to-automate-manifestation">How to Automate Manifestation</a>
+</li>
+<li>
+<a href="#how-to-cancel-a-shipment">How to Cancel a Shipment</a>
+</li>
+<li>
+<a href="#how-to-review-order-fulfillment-status">How to Review Order Fulfillment Status</a>
+</ul>
+</li>
+<li>
+<a href="#data-privacy">Data Privacy</a>
+</li>
+<li>
+<a href="#troubleshooting">Troubleshooting</a>
+<ul>
+<li>
+<a href="#review-response-messages">Review Response Messages</a>
+</li>
+<li>
+<a href="#review-log-files">Review Log Files</a>
+</li>
+<li>
+<a href="#resolving-errors">Resolving Errors</a>
+</ul>
+</li>
+<li>
+<a href="#uninstallation">Uninstallation</a>
+</li>
+<li>
+<a href="#technical-support">Technical Support</a>
+</li>
+</ul>
+</div>
 
+<span class="toc-anchor anchor-level-2" id="installation"></span>
 ## Installation
 
 The DHL eCommerce extension is provided as [Composer](https://getcomposer.org/) package `dhl/module-carrier-ecom-us` and can be installed by following the standard [command line procedure](https://devdocs.magento.com/extensions/install/). 
 
+<span class="toc-anchor anchor-level-2" id="operating-requirements"></span>
 ## Operating Requirements
 
 The extension communicates with several web services that require a valid DHL eCommerce Solutions USA business account number as well as the following items to be configured in the extension:
@@ -23,14 +101,17 @@ Stores → Configuration → Sales → Delivery Methods → DHL eCommerce Soluti
 
 ![account_settings](uploads/4c7cee89d97c8203817a15bcc3afea8e/account_settings.png)
 
+<span class="toc-anchor anchor-level-2" id="scenarios"></span>
 ## Scenarios
 
 The following section describes common use-cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
 
+<span class="toc-anchor anchor-level-3" id="how-to-check-out-with-dhl-ecommerce"></span>
 ### How to Check out with DHL eCommerce
 
 In order to process incoming orders with DHL eCommerce, the DHL eCommerce delivery method must be selected during checkout. This section describes how to enable DHL eCommerce and configure shipping rates.
 
+<span class="toc-anchor anchor-level-4" id="store-configuration"></span>
 #### Store Configuration
 
 The extension supports shipping from USA and Canada only. It is essential to have the store configuration set up accordingly:
@@ -54,6 +135,7 @@ Stores → Configuration → Sales → Shipping Settings → Origin
 
 Note that all addresses must be valid. Data like "test street 123" will not work.
 
+<span class="toc-anchor anchor-level-4" id="rates-configuration"></span>
 #### Rates Configuration
 
 The extension does not provide own configuration options for displaying shipping rates in checkout. Instead, it makes use of delivery methods already installed in the system. The most popular methods are _Flat Rate_ and _Table Rates_ but any other method can be used for more complex calculations.
@@ -70,6 +152,7 @@ Configure the rates according to the method's capabilities. This sets the shippi
 
 ![flatrate_settings](uploads/9e89dc29c9416ac1f42856c2d806e618/flatrate_settings.png)
 
+<span class="toc-anchor anchor-level-4" id="module-configuration"></span>
 #### Module Configuration
 
 Navigate to the _DHL eCommerce Solutions Americas_ shipping method configuration.
@@ -84,6 +167,7 @@ In the _Checkout Presentation_ group, select the offline shipping method to be u
 
 ![checkout_presentation](uploads/f102dcc0cb9a6324d4f52ceb32e2c1bd/checkout_presentation.png)
 
+<span class="toc-anchor anchor-level-3" id="how-to-create-a-domestic-shipping-label"></span>
 ### How to Create a Domestic Shipping Label
 
 When the [configuration](#how-to-check-out-with-dhl-ecommerce) is completed, orders can be placed using the DHL eCommerce shipping method.
@@ -138,6 +222,7 @@ Sales → Shipments → View → Shipping and Tracking Information → Create Sh
 Sales → Orders → View → Shipments → View → Shipping and Tracking Information → Create Shipping Label...
 ```
 
+<span class="toc-anchor anchor-level-3" id="how-to-create-an-international-shipping-label"></span>
 ### How to Create an International Shipping Label
 
 Creating a cross-border (international) shipment is similar to [domestic shipments](#how-to-create-a-domestic-shipping-label). The DHL packaging popup displays additional form fields:
@@ -168,6 +253,7 @@ Catalog → Products → Edit → Country of Manufacture
 Stores → Configuration → Sales → Delivery Methods → DHL eCommerce Solutions Americas → Shipment Defaults → Terms of Trade
 ```
 
+<span class="toc-anchor anchor-level-3" id="how-to-access-shipping-labels"></span>
 ### How to Access Shipping Labels
 
 Shipping label PDFs can be accessed either individually per shipment or combined for multiple shipments (mass-action).
@@ -200,6 +286,7 @@ Sales → Orders
 
 Please note that only shipping labels which are already stored in the shop system can be accessed.
 
+<span class="toc-anchor anchor-level-3" id="how-to-manifest-packages"></span>
 ### How to Manifest Packages
 
 In order to generate a Driver's Summary Manifest (DSM) for handover to the courier, packages must be manifested.
@@ -228,6 +315,7 @@ When all desired packages are added to the dispatch, the request for closing the
 
 ![dispatch_documentation](uploads/1b3ea558f3fddffe55e61ba676c3eb06/dispatch_documentation.png)
 
+<span class="toc-anchor anchor-level-3" id="how-to-track-a-shipment"></span>
 ### How to Track a Shipment
 
 The extension enables consumers and merchants to track delivery progress directly within the application. The tracking popup can be accessed through the following paths:
@@ -255,6 +343,7 @@ The extension enables consumers and merchants to track delivery progress directl
 
 If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. if the shipping label has been created but not yet been scanned/processed by DHL), an external link to the DHL Track & Trace portal will be shown.
 
+<span class="toc-anchor anchor-level-3" id="how-to-batch-process-shipments"></span>
 ### How to Batch Process Shipments
 
 Creating shipments manually can be time-consuming for merchants with a high shipment volume. To solve this problem, the extension allows to batch-process shipments either manually or fully automated.
@@ -275,6 +364,7 @@ To process all pending orders automatically,
 
 When using cron for fully automated processing, it is highly recommended to keep an eye on shipment statuses to avoid accumulation of failed label requests.
 
+<span class="toc-anchor anchor-level-3" id="how-to-automate-manifestation"></span>
 ### How to Automate Manifestation
 
 The extension allows to automate both, assigning created labels to a dispatch and manifesting the dispatch.
@@ -294,6 +384,7 @@ To manifest a dispatch automatically,
 Stores → Configuration → Sales → Shipping Settings → Batch Processing → Dispatch Automation → Enable Manifestation
 ```
 
+<span class="toc-anchor anchor-level-3" id="how-to-cancel-a-shipment"></span>
 ### How to Cancel a Shipment
 
 As long as shipping labels are not manifested, they can be cancelled. To cancel a shipment's labels, go to the shipment details page and click the *Cancel Labels* button in the main actions toolbar:
@@ -305,6 +396,7 @@ Sales → Orders → View → Shipments → View
 
 > It is not possible to cancel individual labels of a multi-package shipment because Magento does not allow to recreate them individually.
 
+<span class="toc-anchor anchor-level-3" id="how-to-review-order-fulfillment-status"></span>
 ### How to Review Order Fulfillment Status
 
 The Magento order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the extension introduces a separate *Label Status* column to the orders list. The possible statuses are:
@@ -326,16 +418,19 @@ The icon shows the respective label status at first glance:
 
 ![orders_grid_label_status](uploads/2540c462b6e89280c44c3279d05f5638/orders_grid_label_status.png)
 
+<span class="toc-anchor anchor-level-2" id="data-privacy"></span>
 ## Data Privacy
 
 The extension sends customer data to the DHL web services for shipping fulfillment. In order to create a shipping label, the consumer's **shipping address** is sent to the DHL eCommerce Solutions Americas API.
 
 If logging has been enabled, the DHL log files in the Magento log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
 
+<span class="toc-anchor anchor-level-2" id="troubleshooting"></span>
 ## Troubleshooting
 
 The *Label Status* column in the orders grid indicates when a label creation failed. This section describes different ways to track down and fix error causes. In case of any questions not answered in this section, please have a look at the [Support Portal (FAQ)](http://dhl-ecommerce.support.netresearch.de/).
 
+<span class="toc-anchor anchor-level-3" id="review-response-messages"></span>
 ### Review Response Messages
 
 Error responses from the DHL web service are added to the order comments history.
@@ -350,6 +445,7 @@ When shipping via the *Create Shipments* mass-action, error messages are display
 
 ![error_message_orders_grid](uploads/7b1dad08393e565892aa9ca686dda79c/error_message_orders_grid.png)
 
+<span class="toc-anchor anchor-level-3" id="review-log-files"></span>
 ### Review Log Files
 
 The extension can be configured to log web service communication. Navigate to the module configuration and enable logging.
@@ -361,6 +457,7 @@ Stores → Configuration → Sales → Delivery Methods → DHL eCommerce Soluti
 
 Log files can be found in the Magento log directory `var/log/dhl_ecommerce.log`.
 
+<span class="toc-anchor anchor-level-3" id="resolving-errors"></span>
 ### Resolving Errors
 
 Once the error cause is known, the input data can be corrected to successfully create a label. The relevant data sets for shipping label creation are:
@@ -373,10 +470,12 @@ The consumer's **shipping address** can be edited in the order's *Address Inform
 
 **Shipping options** (e.g. wrong weight or missing package description) can be corrected by shipping an order manually using the packaging popup.
 
+<span class="toc-anchor anchor-level-2" id="uninstallation"></span>
 ## Uninstallation
 
 Please refer to the extension's `README.md` file for detailed uninstallation instructions.
 
+<span class="toc-anchor anchor-level-2" id="technical-support"></span>
 ## Technical Support
 
 In case of questions or problems, please have a look at the support portal (FAQ) first: https://dhl-ecommerce.support.netresearch.de/
